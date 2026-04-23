@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savora — Fresh Food, Delivered</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          keyframes: {
+            fadeIn: { from: { opacity: '0', transform: 'translateY(10px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+            slideDown: { from: { opacity: '0', transform: 'translateY(-10px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+            scaleIn: { from: { opacity: '0', transform: 'scale(0.95)' }, to: { opacity: '1', transform: 'scale(1)' } },
+            toastIn: { from: { opacity: '0', transform: 'translateX(100%)' }, to: { opacity: '1', transform: 'translateX(0)' } },
+            toastOut: { from: { opacity: '1', transform: 'translateX(0)' }, to: { opacity: '0', transform: 'translateX(100%)' } },
+          },
+          animation: {
+            fadeIn: 'fadeIn 0.5s ease-out',
+            slideDown: 'slideDown 0.4s ease-out',
+            scaleIn: 'scaleIn 0.3s ease-out',
+            toastIn: 'toastIn 0.3s ease-out forwards',
+            toastOut: 'toastOut 0.3s ease-in forwards',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .food-card:hover .food-img { transform: scale(1.08); }
+    .food-img { transition: transform 0.5s ease; }
+    .category-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+    .category-card { transition: all 0.3s ease; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #EA580C;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .input-focus:focus { box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .hero-gradient {
+      background: linear-gradient(135deg, #082F49 0%, #0C4A6E 50%, #0369A1 100%);
+    }
+    .btn-primary {
+      background: linear-gradient(to right, #EA580C, #F97316);
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 20px rgba(234, 88, 12, 0.5);
+      transform: translateY(-1px);
+    }
+    .password-strength-bar { transition: width 0.3s ease, background-color 0.3s ease; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+  <!-- ==================== AUTH PAGE ==================== -->
+  <div id="auth-page" class="min-h-screen flex">
+    <!-- Left Panel - Branding -->
+    <div class="hidden lg:flex lg:w-1/2 hero-gradient relative overflow-hidden items-center justify-center p-12">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-20 left-20 w-64 h-64 bg-orange-500 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-20 w-96 h-96 bg-sky-400 rounded-full blur-3xl"></div>
+      </div>
+      <div class="relative z-10 max-w-lg animate-fadeIn">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-12 h-12 bg-orange-600 rounded-xl flex items-center justify-center">
+            <i data-lucide="chef-hat" class="w-7 h-7 text-white"></i>
+          </div>
+          <span class="text-3xl font-semibold text-white tracking-tight">Savora</span>
+        </div>
+        <h1 class="text-5xl font-semibold text-white leading-tight tracking-tight mb-6">
+          Fresh flavors,<br/>delivered to<br/>your door.
+        </h1>
+        <p class="text-lg text-sky-200 leading-relaxed mb-8">
+          Join thousands of food lovers who trust Savora for the finest meals, prepared by top chefs and delivered fresh every day.
+        </p>
+        <div class="flex items-center gap-6">
+          <div class="text-center">
+            <div class="text-3xl font-semibold text-white">50K+</div>
+            <div class="text-sm text-sky-300">Happy Customers</div>
+          </div>
+          <div class="w-px h-12 bg-white/20"></div>
+          <div class="text-center">
+            <div class="text-3xl font-semibold text-white">4.9</div>
+            <div class="text-sm text-sky-300">Average Rating</div>
+          </div>
+          <div class="w-px h-12 bg-white/20"></div>
+          <div class="text-center">
+            <div class="text-3xl font-semibold text-white">200+</div>
+            <div class="text-sm text-sky-300">Menu Items</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel - Auth Forms -->
+    <div class="flex-1 flex items-center justify-center p-6 sm:p-12 bg-slate-50">
+      <div class="w-full max-w-md">
+        <!-- Login Form -->
+        <div id="login-form" class="animate-fadeIn">
+          <div class="lg:hidden flex items-center gap-2 mb-8">
+            <div class="w-10 h-10 bg-orange-600 rounded-xl flex items-center justify-center">
+              <i data-lucide="chef-hat" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-2xl font-semibold tracking-tight">Savora</span>
+          </div>
+          <h2 class="text-3xl font-semibold tracking-tight mb-2">Welcome back</h2>
+          <p class="text-slate-500 mb-8">Sign in to your account to continue ordering.</p>
+
+          <form id="login-submit" onsubmit="handleLogin(event)" class="space-y-5">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Email Address</label>
+              <div class="relative">
+                <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                <input type="email" id="login-email" required placeholder="you@example.com"
+                  class="input-focus w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                <input type="password" id="login-password" required placeholder="Enter your password"
+                  class="input-focus w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+                <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                  <i data-lucide="eye" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="remember-me" class="w-4 h-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500" />
+                <span class="text-sm text-slate-600">Remember me</span>
+              </label>
+              <button type="button" onclick="showToast('Check your email for reset instructions.', 'info')" class="text-sm text-orange-600 hover:text-orange-700 font-medium">Forgot password?</button>
+            </div>
+            <div id="login-error" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-2.5"></div>
+            <button type="submit" id="login-btn"
+              class="btn-primary w-full py-3 rounded-xl text-white font-semibold text-base flex items-center justify-center gap-2">
+              <span>Sign In</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </form>
+
+          <div class="mt-6">
+            <div class="relative">
+              <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+              <div class="relative flex justify-center text-sm"><span class="px-4 bg-slate-50 text-slate-400">or continue with</span></div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <button onclick="socialLogin('Google')" class="flex items-center justify-center gap-2 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors text-sm font-medium text-slate-700">
+                <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google
+              </button>
+              <button onclick="socialLogin('GitHub')" class="flex items-center justify-center gap-2 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors text-sm font-medium text-slate-700">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </button>
+            </div>
+          </div>
+
+          <p class="mt-8 text-center text-sm text-slate-500">
+            Don't have an account?
+            <button onclick="showRegister()" class="text-orange-600 hover:text-orange-700 font-semibold ml-1">Create one</button>
+          </p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="hidden animate-scaleIn">
+          <div class="lg:hidden flex items-center gap-2 mb-8">
+            <div class="w-10 h-10 bg-orange-600 rounded-xl flex items-center justify-center">
+              <i data-lucide="chef-hat" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-2xl font-semibold tracking-tight">Savora</span>
+          </div>
+          <h2 class="text-3xl font-semibold tracking-tight mb-2">Create account</h2>
+          <p class="text-slate-500 mb-8">Join Savora and start exploring amazing dishes.</p>
+
+          <form id="register-submit" onsubmit="handleRegister(event)" class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">First Name</label>
+                <input type="text" id="reg-fname" required placeholder="John"
+                  class="input-focus w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">Last Name</label>
+                <input type="text" id="reg-lname" required placeholder="Doe"
+                  class="input-focus w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Email Address</label>
+              <div class="relative">
+                <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                <input type="email" id="reg-email" required placeholder="you@example.com"
+                  class="input-focus w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Phone Number</label>
+              <div class="relative">
+                <i data-lucide="phone" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                <input type="tel" id="reg-phone" required placeholder="+1 (555) 000-0000"
+                  class="input-focus w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                <input type="password" id="reg-password" required placeholder="Min 8 characters"
+                  oninput="checkPasswordStrength(this.value)"
+                  class="input-focus w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+                <button type="button" onclick="togglePassword('reg-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                  <i data-lucide="eye" class="w-5 h-5"></i>
+                </button>
+              </div>
+              <div class="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="strength-bar" class="password-strength-bar h-full rounded-full" style="width: 0%; background-color: #CBD5E1;"></div>
+              </div>
+              <p id="strength-text" class="text-xs mt-1 text-slate-400"></p>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Confirm Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                <input type="password" id="reg-confirm" required placeholder="Re-enter password"
+                  class="input-focus w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+              </div>
+            </div>
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input type="checkbox" id="agree-terms" required class="w-4 h-4 mt-0.5 rounded border-slate-300 text-orange-600 focus:ring-orange-500" />
+              <span class="text-sm text-slate-600">I agree to the <a href="#" class="text-orange-600 hover:underline">Terms of Service</a> and <a href="#" class="text-orange-600 hover:underline">Privacy Policy</a></span>
+            </label>
+            <div id="register-error" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-2.5"></div>
+            <button type="submit" id="register-btn"
+              class="btn-primary w-full py-3 rounded-xl text-white font-semibold text-base flex items-center justify-center gap-2">
+              <span>Create Account</span>
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+            </button>
+          </form>
+
+          <p class="mt-8 text-center text-sm text-slate-500">
+            Already have an account?
+            <button onclick="showLogin()" class="text-orange-600 hover:text-orange-700 font-semibold ml-1">Sign in</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WEBSITE ==================== -->
+  <div id="main-site" class="hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-orange-600 rounded-xl flex items-center justify-center">
+            <i data-lucide="chef-hat" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-semibold text-white tracking-tight">Savora</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors">Home</a>
+          <a href="#menu" class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors">Menu</a>
+          <a href="#categories" class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors">Categories</a>
+          <a href="#testimonials" class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors">Reviews</a>
+          <a href="#contact" class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors">Contact</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="cart-btn" class="relative p-2 text-white/80 hover:text-white transition-colors">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-orange-600 text-white text-xs font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          <div class="relative">
+            <button id="user-menu-btn" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all">
+              <div class="w-7 h-7 rounded-full bg-orange-500 flex items-center justify-center text-white text-xs font-semibold" id="user-avatar">U</div>
+              <span id="user-name-nav" class="hidden sm:inline">User</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div id="user-dropdown" class="hidden absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-100 py-2 animate-slideDown">
+              <div class="px-4 py-2 border-b border-slate-100">
+                <p class="text-sm font-semibold text-slate-900" id="dropdown-name">User</p>
+                <p class="text-xs text-slate-500" id="dropdown-email">user@email.com</p>
+              </div>
+              <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+                <i data-lucide="user" class="w-4 h-4 text-slate-400"></i> My Profile
+              </a>
+              <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+                <i data-lucide="package" class="w-4 h-4 text-slate-400"></i> My Orders
+              </a>
+              <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+                <i data-lucide="heart" class="w-4 h-4 text-slate-400"></i> Favorites
+              </a>
+              <div class="border-t border-slate-100 mt-1 pt-1">
+                <button onclick="handleLogout()" class="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                  <i data-lucide="log-out" class="w-4 h-4"></i> Sign Out
+                </button>
+              </div>
+            </div>
+          </div>
+          <button id="mobile-menu-btn" class="md:hidden p-2 text-white/80 hover:text-white">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-sky-950/95 backdrop-blur-lg border-t border-white/10">
+        <div class="px-6 py-4 space-y-3">
+          <a href="#home" class="block text-sm font-medium text-white/80 hover:text-white py-2">Home</a>
+          <a href="#menu" class="block text-sm font-medium text-white/80 hover:text-white py-2">Menu</a>
+          <a href="#categories" class="block text-sm font-medium text-white/80 hover:text-white py-2">Categories</a>
+          <a href="#testimonials" class="block text-sm font-medium text-white/80 hover:text-white py-2">Reviews</a>
+          <a href="#contact" class="block text-sm font-medium text-white/80 hover:text-white py-2">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="https://picsum.photos/seed/foodhero/1920/1080.jpg" alt="Food background" class="w-full h-full object-cover opacity-20" />
+        <div class="absolute inset-0 bg-gradient-to-r from-sky-950/90 via-sky-950/70 to-transparent"></div>
+      </div>
+      <!-- Decorative elements -->
+      <div class="absolute top-32 right-20 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 left-1/3 w-96 h-96 bg-sky-400/10 rounded-full blur-3xl"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 pt-20 grid lg:grid-cols-2 gap-12 items-center w-full">
+        <div class="animate-fadeIn">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-600/20 border border-orange-500/30 mb-6">
+            <span class="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-orange-300">Free delivery on first order</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-7xl font-semibold text-white leading-[1.1] tracking-tight mb-6">
+            Delicious food,<br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">made fresh</span><br/>
+            just for you.
+          </h1>
+          <p class="text-lg text-sky-200 leading-relaxed max-w-lg mb-8">
+            From handcrafted pizzas to organic salads, experience cuisine that celebrates flavor, quality, and the joy of eating well.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#menu" class="btn-primary px-8 py-4 rounded-xl text-white font-semibold inline-flex items-center gap-2">
+              Explore Menu <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="px-8 py-4 rounded-xl border border-white/20 text-white font-semibold hover:bg-white/10 transition-all inline-flex items-center gap-2">
+              <i data-lucide="phone" class="w-5 h-5"></i> Reserve Table
+            </button>
+          </div>
+          <!-- Trust badges -->
+          <div class="flex items-center gap-6 mt-12 pt-8 border-t border-white/10">
+            <div class="flex -space-x-3">
+              <img src="https://picsum.photos/seed/face1/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-sky-900" alt="Customer" />
+              <img src="https://picsum.photos/seed/face2/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-sky-900" alt="Customer" />
+              <img src="https://picsum.photos/seed/face3/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-sky-900" alt="Customer" />
+              <img src="https://picsum.photos/seed/face4/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-sky-900" alt="Customer" />
+            </div>
+            <div>
+              <div class="flex items-center gap-1 mb-0.5">
+                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+              </div>
+              <p class="text-sm text-sky-300">Loved by <strong class="text-white">2,400+</strong> customers</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Image Card -->
+        <div class="hidden lg:block relative animate-fadeIn" style="animation-delay: 0.2s;">
+          <div class="relative">
+            <img src="https://picsum.photos/seed/dish-main/600/700.jpg" alt="Featured dish" class="w-full h-[560px] object-cover rounded-2xl shadow-2xl" />
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+            <!-- Floating card -->
+            <div class="absolute bottom-6 left-6 right-6 glass-panel rounded-xl p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-white font-semibold text-lg">Truffle Mushroom Risotto</h3>
+                  <p class="text-sky-200 text-sm">Chef's Special • 25 min</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-2xl font-semibold text-white">$24</span>
+                  <button onclick="addToCart('Truffle Mushroom Risotto', 24)" class="ml-3 w-10 h-10 bg-orange-600 hover:bg-orange-700 rounded-xl flex items-center justify-center text-white transition-colors">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Badge -->
+          <div class="absolute -top-4 -right-4 bg-green-500 text-white px-4 py-2 rounded-xl font-semibold text-sm shadow-lg animate-bounce">
+            🔥 Popular
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+        <span class="text-xs text-white/40 uppercase tracking-widest">Scroll</span>
+        <div class="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center pt-2">
+          <div class="w-1.5 h-3 bg-white/40 rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="text-sm font-semibold text-orange-600 uppercase tracking-wide">Browse by category</span>
+          <h2 class="text-3xl lg:text-4xl font-semibold tracking-tight mt-3 mb-4">Explore Our Categories</h2>
+          <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">From hearty mains to delicate desserts, find exactly what you're craving in our curated collections.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="category-card bg-white border border-slate-100 rounded-2xl p-6 text-center cursor-pointer hover:border-orange-200" onclick="filterMenu('all')">
+            <div class="w-16 h-16 mx-auto mb-4 bg-orange-50 rounded-2xl flex items-center justify-center">
+              <i data-lucide="utensils" class="w-8 h-8 text-orange-600"></i>
+            </div>
+            <h3 class="font-semibold text-sm">All</h3>
+          </div>
+          <div class="category-card bg-white border border-slate-100 rounded-2xl p-6 text-center cursor-pointer hover:border-orange-200" onclick="filterMenu('pizza')">
+            <div class="w-16 h-16 mx-auto mb-4 bg-red-50 rounded-2xl flex items-center justify-center">
+              <i data-lucide="pizza" class="w-8 h-8 text-red-500"></i>
+            </div>
+            <h3 class="font-semibold text-sm">Pizza</h3>
+          </div>
+          <div class="category-card bg-white border border-slate-100 rounded-2xl p-6 text-center cursor-pointer hover:border-orange-200" onclick="filterMenu('burger')">
+            <div class="w-16 h-16 mx-auto mb-4 bg-amber-50 rounded-2xl flex items-center justify-center">
+              <i data-lucide="beef" class="w-8 h-8 text-amber-600"></i>
+            </div>
+            <h3 class="font-semibold text-sm">Burgers</h3>
+          </div>
+          <div class="category-card bg-white border border-slate-100 rounded-2xl p-6 text-center cursor-pointer hover:border-orange-200" onclick="filterMenu('salad')">
+            <div class="w-16 h-16 mx-auto mb-4 bg-green-50 rounded-2xl flex items-center justify-center">
+              <i data-lucide="salad" class="w-8 h-8 text-green-600"></i>
+            </div>
+            <h3 class="font-semibold text-sm">Salads</h3>
+          </div>
+          <div class="category-card bg-white border border-slate-100 rounded-2xl p-6 text-center cursor-pointer hover:border-orange-200" onclick="filterMenu('pasta')">
+            <div class="w-16 h-16 mx-auto mb-4 bg-yellow-50 rounded-2xl flex items-center justify-center">
+              <i data-lucide="soup" class="w-8 h-8 text-yellow-700"></i>
+            </div>
+            <h3 class="font-semibold text-sm">Pasta</h3>
+          </div>
+          <div class="category-card bg-white border border-slate-100 rounded-2xl p-6 text-center cursor-pointer hover:border-orange-200" onclick="filterMenu('dessert')">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-50 rounded-2xl flex items-center justify-center">
+              <i data-lucide="cake-slice" class="w-8 h-8 text-pink-500"></i>
+            </div>
+            <h3 class="font-semibold text-sm">Desserts</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-sm font-semibold text-orange-600 uppercase tracking-wide">Our menu</span>
+            <h2 class="text-3xl lg:text-4xl font-semibold tracking-tight mt-3">Fresh & Flavorful Dishes</h2>
+          </div>
+          <div class="flex items-center gap-2 bg-white rounded-xl p-1 border border-slate-200">
+            <button onclick="filterMenu('all')" class="menu-filter-btn active px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="all">All</button>
+            <button onclick="filterMenu('pizza')" class="menu-filter-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="pizza">Pizza</button>
+            <button onclick="filterMenu('burger')" class="menu-filter-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="burger">Burgers</button>
+            <button onclick="filterMenu('salad')" class="menu-filter-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="salad">Salads</button>
+            <button onclick="filterMenu('pasta')" class="menu-filter-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="pasta">Pasta</button>
+            <button onclick="filterMenu('dessert')" class="menu-filter-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-filter="dessert">Desserts</button>
+          </div>
+        </div>
+
+        <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Items injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offer Banner -->
+    <section class="py-20 hero-gradient relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-orange-500 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-sky-400 rounded-full blur-3xl"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="inline-block px-4 py-1.5 bg-orange-600/30 text-orange-300 text-sm font-semibold rounded-full mb-6">Limited Time Offer</span>
+            <h2 class="text-3xl lg:text-5xl font-semibold text-white tracking-tight leading-tight mb-6">
+              Get 30% off your first three orders
+            </h2>
+            <p class="text-lg text-sky-200 leading-relaxed mb-8">
+              Use code <span class="font-mono font-bold text-orange-400 bg-orange-600/20 px-3 py-1 rounded-lg">SAVORA30</span> at checkout. Valid for new members only.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button onclick="copyCode('SAVORA30')" class="btn-primary px-8 py-4 rounded-xl text-white font-semibold inline-flex items-center gap-2">
+                <i data-lucide="copy" class="w-5 h-5"></i> Copy Code
+              </button>
+              <a href="#menu" class="px-8 py-4 rounded-xl border border-white/20 text-white font-semibold hover:bg-white/10 transition-all">
+                Order Now
+              </a>
+            </div>
+          </div>
+          <div class="hidden lg:grid grid-cols-2 gap-4">
+            <div class="space-y-4">
+              <img src="https://picsum.photos/seed/offer1/300/250.jpg" class="rounded-2xl w-full h-48 object-cover shadow-lg" alt="Offer" />
+              <img src="https://picsum.photos/seed/offer2/300/350.jpg" class="rounded-2xl w-full h-64 object-cover shadow-lg" alt="Offer" />
+            </div>
+            <div class="space-y-4 pt-8">
+              <img src="https://picsum.photos/seed/offer3/300/350.jpg" class="rounded-2xl w-full h-64 object-cover shadow-lg" alt="Offer" />
+              <img src="https://picsum.photos/seed/offer4/300/250.jpg" class="rounded-2xl w-full h-48 object-cover shadow-lg" alt="Offer" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="text-sm font-semibold text-orange-600 uppercase tracking-wide">Simple process</span>
+          <h2 class="text-3xl lg:text-4xl font-semibold tracking-tight mt-3 mb-4">How It Works</h2>
+          <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">Three simple steps to get restaurant-quality food at your doorstep.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center group">
+            <div class="w-20 h-20 mx-auto mb-6 bg-orange-50 rounded-2xl flex items-center justify-center group-hover:bg-orange-100 transition-colors relative">
+              <i data-lucide="search" class="w-10 h-10 text-orange-600"></i>
+              <span class="absolute -top-2 -right-2 w-8 h-8 bg-orange-600 text-white text-sm font-bold rounded-full flex items-center justify-center">1</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Browse Menu</h3>
+            <p class="text-slate-500 leading-relaxed">Explore our curated collection of dishes from top-rated local chefs.</p>
+          </div>
+          <div class="text-center group">
+            <div class="w-20 h-20 mx-auto mb-6 bg-sky-50 rounded-2xl flex items-center justify-center group-hover:bg-sky-100 transition-colors relative">
+              <i data-lucide="shopping-cart" class="w-10 h-10 text-sky-600"></i>
+              <span class="absolute -top-2 -right-2 w-8 h-8 bg-sky-600 text-white text-sm font-bold rounded-full flex items-center justify-center">2</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Place Order</h3>
+            <p class="text-slate-500 leading-relaxed">Add items to your cart, customize your meal, and checkout securely.</p>
+          </div>
+          <div class="text-center group">
+            <div class="w-20 h-20 mx-auto mb-6 bg-green-50 rounded-2xl flex items-center justify-center group-hover:bg-green-100 transition-colors relative">
+              <i data-lucide="bike" class="w-10 h-10 text-green-600"></i>
+              <span class="absolute -top-2 -right-2 w-8 h-8 bg-green-600 text-white text-sm font-bold rounded-full flex items-center justify-center">3</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Fast Delivery</h3>
+            <p class="text-slate-500 leading-relaxed">Get your food delivered hot and fresh within 30 minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="text-sm font-semibold text-orange-600 uppercase tracking-wide">Testimonials</span>
+          <h2 class="text-3xl lg:text-4xl font-semibold tracking-tight mt-3 mb-4">What Our Customers Say</h2>
+          <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">Real reviews from real food lovers who keep coming back for more.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-2xl p-8 border border-slate-100 hover:shadow-xl hover:border-slate-200 transition-all duration-300">
+            <div class="flex items-center gap-1 mb-4">
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-6">"The quality of food is unmatched. Every dish feels like it was made with care. The truffle risotto is absolutely divine!"</p>
+            <div class="flex items-center gap-3">
+              <img src="https://picsum.photos/seed/review1/48/48.jpg" class="w-12 h-12 rounded-full" alt="Reviewer" />
+              <div>
+                <p class="font-semibold text-sm">Sarah Mitchell</p>
+                <p class="text-xs text-slate-500">Regular Customer</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-8 border border-slate-100 hover:shadow-xl hover:border-slate-200 transition-all duration-300">
+            <div class="flex items-center gap-1 mb-4">
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-6">"Lightning-fast delivery and the food arrives piping hot. The app is super easy to use. Best food delivery service in the city!"</p>
+            <div class="flex items-center gap-3">
+              <img src="https://picsum.photos/seed/review2/48/48.jpg" class="w-12 h-12 rounded-full" alt="Reviewer" />
+              <div>
+                <p class="font-semibold text-sm">James Rodriguez</p>
+                <p class="text-xs text-slate-500">Since 2023</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-8 border border-slate-100 hover:shadow-xl hover:border-slate-200 transition-all duration-300">
+            <div class="flex items-center gap-1 mb-4">
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+              <i data-lucide="star" class="w-5 h-5 text-slate-200"></i>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-6">"I love the variety! From keto-friendly salads to indulgent desserts, there's always something new to try. Highly recommended."</p>
+            <div class="flex items-center gap-3">
+              <img src="https://picsum.photos/seed/review3/48/48.jpg" class="w-12 h-12 rounded-full" alt="Reviewer" />
+              <div>
+                <p class="font-semibold text-sm">Emily Chen</p>
+                <p class="text-xs text-slate-500">Food Blogger</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Newsletter -->
+    <section id="contact" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16">
+          <div>
+            <span class="text-sm font-semibold text-orange-600 uppercase tracking-wide">Get in touch</span>
+            <h2 class="text-3xl lg:text-4xl font-semibold tracking-tight mt-3 mb-6">Contact Us</h2>
+            <p class="text-slate-500 leading-relaxed mb-8">Have questions about our menu, delivery, or catering? We'd love to hear from you.</p>
+            <div class="space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="map-pin" class="w-6 h-6 text-orange-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold mb-1">Visit Us</h4>
+                  <p class="text-slate-500 text-sm">123 Gourmet Avenue, Food District, NYC 10001</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-sky-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="phone" class="w-6 h-6 text-sky-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold mb-1">Call Us</h4>
+                  <p class="text-slate-500 text-sm">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="clock" class="w-6 h-6 text-green-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold mb-1">Hours</h4>
+                  <p class="text-slate-500 text-sm">Mon–Fri: 10am – 10pm<br/>Sat–Sun: 9am – 11pm</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <form onsubmit="handleContact(event)" class="bg-slate-50 rounded-2xl p-8 border border-slate-100">
+              <h3 class="text-xl font-semibold mb-6">Send us a message</h3>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1.5">Your Name</label>
+                  <input type="text" required placeholder="John Doe"
+                    class="input-focus w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
+                  <input type="email" required placeholder="you@example.com"
+                    class="input-focus w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1.5">Subject</label>
+                  <select class="input-focus w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-orange-500 transition-all">
+                    <option>General Inquiry</option>
+                    <option>Delivery Issue</option>
+                    <option>Catering Request</option>
+                    <option>Feedback</option>
+                    <option>Partnership</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1.5">Message</label>
+                  <textarea rows="4" required placeholder="Tell us how we can help..."
+                    class="input-focus w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all resize-none"></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-semibold flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-5 h-5"></i> Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-slate-50 border-t border-slate-100">
+      <div class="max-w-3xl mx-auto px-6 text-center">
+        <i data-lucide="mail" class="w-12 h-12 text-orange-600 mx-auto mb-4"></i>
+        <h3 class="text-2xl font-semibold tracking-tight mb-3">Stay in the loop</h3>
+        <p class="text-slate-500 mb-6">Subscribe for exclusive deals, new menu alerts, and foodie tips.</p>
+        <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" required placeholder="Enter your email"
+            class="input-focus flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 transition-all" />
+          <button type="submit" class="btn-primary px-6 py-3 rounded-xl text-white font-semibold whitespace-nowrap">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-sky-950 text-white pt-20 pb-8">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 bg-orange-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="chef-hat" class="w-6 h-6 text-white"></i>
+              </div>
+              <span class="text-xl font-semibold tracking-tight">Savora</span>
+            </div>
+            <p class="text-sky-300 text-sm leading-relaxed mb-6">Fresh, flavorful food delivered to your door. Quality ingredients, expert chefs, exceptional experience.</p>
+            <div class="flex items-center gap-3">
+              <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-xl flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+              </a>
+              <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-xl flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              </a>
+              <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-xl flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-6">Quick Links</h4>
+            <ul class="space-y-3">
+              <li><a href="#home" class="text-sky-300 hover:text-white text-sm transition-colors">Home</a></li>
+              <li><a href="#menu" class="text-sky-300 hover:text-white text-sm transition-colors">Menu</a></li>
+              <li><a href="#categories" class="text-sky-300 hover:text-white text-sm transition-colors">Categories</a></li>
+              <li><a href="#testimonials" class="text-sky-300 hover:text-white text-sm transition-colors">Reviews</a></li>
+              <li><a href="#contact" class="text-sky-300 hover:text-white text-sm transition-colors">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-6">Support</h4>
+            <ul class="space-y-3">
+              <li><a href="#" class="text-sky-300 hover:text-white text-sm transition-colors">Help Center</a></li>
+              <li><a href="#" class="text-sky-300 hover:text-white text-sm transition-colors">Delivery Info</a></li>
+              <li><a href="#" class="text-sky-300 hover:text-white text-sm transition-colors">Refund Policy</a></li>
+              <li><a href="#" class="text-sky-300 hover:text-white text-sm transition-colors">Terms of Service</a></li>
+              <li><a href="#" class="text-sky-300 hover:text-white text-sm transition-colors">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-6">Delivery Hours</h4>
+            <ul class="space-y-3 text-sm text-sky-300">
+              <li class="flex justify-between"><span>Monday - Friday</span><span class="text-white">10am - 10pm</span></li>
+              <li class="flex justify-between"><span>Saturday</span><span class="text-white">9am - 11pm</span></li>
+              <li class="flex justify-between"><span>Sunday</span><span class="text-white">9am - 9pm</span></li>
+            </ul>
+            <div class="mt-6 p-4 bg-white/5 rounded-xl border border-white/10">
+              <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="phone" class="w-4 h-4 text-orange-400"></i>
+                <span class="text-sm font-medium">Emergency Order</span>
+              </div>
+              <p class="text-white font-semibold">+1 (555) 999-0000</p>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-sm text-sky-400">© 2025 Savora. All rights reserved.</p>
+          <div class="flex items-center gap-6">
+            <a href="#" class="text-sm text-sky-400 hover:text-white transition-colors">Privacy</a>
+            <a href="#" class="text-sm text-sky-400 hover:text-white transition-colors">Terms</a>
+            <a href="#" class="text-sm text-sky-400 hover:text-white transition-colors">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ========== MOCK BACKEND (localStorage) ==========
+    const DB = {
+      getUsers() {
+        return JSON.parse(localStorage.getItem('savora_users') || '[]');
+      },
+      saveUsers(users) {
+        localStorage.setItem('savora_users', JSON.stringify(users));
+      },
+      findUser(email) {
+        return this.getUsers().find(u => u.email.toLowerCase() === email.toLowerCase());
+      },
+      createUser(data) {
+        const users = this.getUsers();
+        users.push({
+          id: Date.now().toString(),
+          ...data,
+          createdAt: new Date().toISOString()
+        });
+        this.saveUsers(users);
+        return users[users.length - 1];
+      },
+      getSession() {
+        const s = localStorage.getItem('savora_session');
+        return s ? JSON.parse(s) : null;
+      },
+      setSession(user) {
+        localStorage.setItem('savora_session', JSON.stringify(user));
+      },
+      clearSession() {
+        localStorage.removeItem('savora_session');
+      },
+      getOrders() {
+        return JSON.parse(localStorage.getItem('savora_orders') || '[]');
+      },
+      saveOrder(order) {
+        const orders = this.getOrders();
+        orders.push({ ...order, id: Date.now().toString(), date: new Date().toISOString() });
+        localStorage.setItem('savora_orders', JSON.stringify(orders));
+      }
+    };
+
+    // ========== FOOD MENU DATA ==========
+    const menuItems = [
+      { id: 1, name: 'Margherita Pizza', category: 'pizza', price: 14, time: '20 min', rating: 4.8, img: 'https://picsum.photos/seed/pizza1/400/300.jpg', desc: 'Fresh mozzarella, San Marzano tomatoes, basil' },
+      { id: 2, name: 'Pepperoni Supreme', category: 'pizza', price: 17, time: '25 min', rating: 4.9, img: 'https://picsum.photos/seed/pizza2/400/300.jpg', desc: 'Double pepperoni, mozzarella, oregano' },
+      { id: 3, name: 'Classic Cheeseburger', category: 'burger', price: 12, time: '15 min', rating: 4.7, img: 'https://picsum.photos/seed/burger1/400/300.jpg', desc: 'Angus beef, cheddar, lettuce, tomato' },
+      { id: 4, name: 'BBQ Bacon Burger', category: 'burger', price: 15, time: '18 min', rating: 4.8, img: 'https://picsum.photos/seed/burger2/400/300.jpg', desc: 'Smoked BBQ, crispy bacon, onion rings' },
+      { id: 5, name: 'Caesar Salad', category: 'salad', price: 10, time: '10 min', rating: 4.6, img: 'https://picsum.photos/seed/salad1/400/300.jpg', desc: 'Romaine, parmesan, croutons, caesar dressing' },
+      { id: 6, name: 'Greek Salad', category: 'salad', price: 11, time: '10 min', rating: 4.5, img: 'https://picsum.photos/seed/salad2/400/300.jpg', desc: 'Feta, olives, cucumber, red onion, olive oil' },
+      { id: 7, name: 'Carbonara Pasta', category: 'pasta', price: 16, time: '22 min', rating: 4.9, img: 'https://picsum.photos/seed/pasta1/400/300.jpg', desc: 'Guanciale, pecorino, egg yolk, black pepper' },
+      { id: 8, name: 'Penne Arrabbiata', category: 'pasta', price: 13, time: '20 min', rating: 4.6, img: 'https://picsum.photos/seed/pasta2/400/300.jpg', desc: 'Spicy tomato sauce, garlic, chili flakes' },
+      { id: 9, name: 'Tiramisu', category: 'dessert', price: 8, time: '5 min', rating: 4.9, img: 'https://picsum.photos/seed/dessert1/400/300.jpg', desc: 'Espresso-soaked ladyfingers, mascarpone cream' },
+      { id: 10, name: 'Chocolate Lava Cake', category: 'dessert', price: 9, time: '15 min', rating: 4.8, img: 'https://picsum.photos/seed/dessert2/400/300.jpg', desc: 'Warm molten center, vanilla ice cream' },
+      { id: 11, name: 'Hawaiian Pizza', category: 'pizza', price: 15, time: '22 min', rating: 4.4, img: 'https://picsum.photos/seed/pizza3/400/300.jpg', desc: 'Ham, pineapple, mozzarella cheese' },
+      { id: 12, name: 'Mushroom Swiss Burger', category: 'burger', price: 14, time: '18 min', rating: 4.7, img: 'https://picsum.photos/seed/burger3/400/300.jpg', desc: 'Sautéed mushrooms, Swiss cheese, truffle aioli' },
+    ];
+
+    let cart = [];
+    let currentFilter = 'all';
+
+    // ========== TOAST NOTIFICATION ==========
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const icons = { success: 'check-circle', error: 'x-circle', info: 'info' };
+      const colors = { success: 'bg-green-600', error: 'bg-red-600', info: 'bg-sky-600' };
+      toast.className = `animate-toastIn flex items-center gap-3 px-5 py-3.5 rounded-xl ${colors[type]} text-white shadow-xl min-w-[300px] max-w-md`;
+      toast.innerHTML = `<i data-lucide="${icons[type]}" class="w-5 h-5 flex-shrink-0"></i><span class="text-sm font-medium">${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons({ nodes: [toast] });
+      setTimeout(() => {
+        toast.classList.remove('animate-toastIn');
+        toast.classList.add('animate-toastOut');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // ========== AUTH FUNCTIONS ==========
+    function showLogin() {
+      document.getElementById('login-form').classList.remove('hidden');
+      document.getElementById('register-form').classList.add('hidden');
+      document.getElementById('login-form').classList.add('animate-fadeIn');
+      clearErrors();
+    }
+
+    function showRegister() {
+      document.getElementById('register-form').classList.remove('hidden');
+      document.getElementById('login-form').classList.add('hidden');
+      document.getElementById('register-form').classList.add('animate-scaleIn');
+      clearErrors();
+    }
+
+    function clearErrors() {
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('register-error').classList.add('hidden');
+    }
+
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      btn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" class="w-5 h-5"></i>`;
+      lucide.createIcons({ nodes: [btn] });
+    }
+
+    function checkPasswordStrength(pwd) {
+      const bar = document.getElementById('strength-bar');
+      const text = document.getElementById('strength-text');
+      let score = 0;
+      if (pwd.length >= 8) score++;
+      if (pwd.length >= 12) score++;
+      if (/[A-Z]/.test(pwd)) score++;
+      if (/[0-9]/.test(pwd)) score++;
+      if (/[^A-Za-z0-9]/.test(pwd)) score++;
+
+      const levels = [
+        { width: '0%', color: '#CBD5E1', label: '' },
+        { width: '20%', color: '#EF4444', label: 'Very weak' },
+        { width: '40%', color: '#F97316', label: 'Weak' },
+        { width: '60%', color: '#EAB308', label: 'Fair' },
+        { width: '80%', color: '#22C55E', label: 'Strong' },
+        { width: '100%', color: '#059669', label: 'Very strong' },
+      ];
+      const level = levels[score];
+      bar.style.width = level.width;
+      bar.style.backgroundColor = level.color;
+      text.textContent = level.label;
+      text.style.color = level.color;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      clearErrors();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('login-btn');
+
+      // Simulate loading
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="animate-spin w-5 h-5 text-white" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg><span>Signing in...</span>';
+
+      // Simulate network delay
+      setTimeout(() => {
+        const user = DB.findUser(email);
+        if (!user) {
+          showError('login-error', 'No account found with this email address.');
+          btn.disabled = false;
+          btn.innerHTML = '<span>Sign In</span><i data-lucide="arrow-right" class="w-5 h-5"></i>';
+          lucide.createIcons({ nodes: [btn] });
+          return;
+        }
+        if (user.password !== password) {
+          showError('login-error', 'Incorrect password. Please try again.');
+          btn.disabled = false;
+          btn.innerHTML = '<span>Sign In</span><i data-lucide="arrow-right" class="w-5 h-5"></i>';
+          lucide.createIcons({ nodes: [btn] });
+          return;
+        }
+        // Success
+        DB.setSession(user);
+        showToast(`Welcome back, ${user.firstName}!`, 'success');
+        setTimeout(() => showMainSite(user), 500);
+      }, 1200);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      clearErrors();
+      const fname = document.getElementById('reg-fname').value.trim();
+      const lname = document.getElementById('reg-lname').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      const btn = document.getElementById('register-btn');
+
+      if (password.length < 8) {
+        showError('register-error', 'Password must be at least 8 characters long.');
+        return;
+      }
+      if (password !== confirm) {
+        showError('register-error', 'Passwords do not match.');
+        return;
+      }
+      if (DB.findUser(email)) {
+        showError('register-error', 'An account with this email already exists.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="animate-spin w-5 h-5 text-white" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg><span>Creating account...</span>';
+
+      setTimeout(() => {
+        const user = DB.createUser({ firstName: fname, lastName: lname, email, phone, password });
+        DB.setSession(user);
+        showToast('Account created successfully! 🎉', 'success');
+        setTimeout(() => showMainSite(user), 500);
+      }, 1500);
+    }
+
+    function socialLogin(provider) {
+      showToast(`${provider} login is a demo feature. Please use email registration.`, 'info');
+    }
+
+    function handleLogout() {
+      DB.clearSession();
+      cart = [];
+      document.getElementById('main-site').classList.add('hidden');
+      document.getElementById('auth-page').classList.remove('hidden');
+      showLogin();
+      // Reset form
+      document.getElementById('login-submit').reset();
+      showToast('You have been signed out.', 'info');
+      lucide.createIcons();
+    }
+
+    // ========== MAIN SITE ==========
+    function showMainSite(user) {
+      document.getElementById('auth-page').classList.add('hidden');
+      document.getElementById('main-site').classList.remove('hidden');
+      document.getElementById('main-site').classList.add('animate-fadeIn');
+
+      // Update user info in nav
+      const fullName = `${user.firstName} ${user.lastName}`;
+      document.getElementById('user-name-nav').textContent = user.firstName;
+      document.getElementById('user-avatar').textContent = user.firstName[0].toUpperCase();
+      document.getElementById('dropdown-name').textContent = fullName;
+      document.getElementById('dropdown-email').textContent = user.email;
+
+      renderMenu();
+      lucide.createIcons();
+      window.scrollTo(0, 0);
+    }
+
+    // ========== MENU RENDERING ==========
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filtered = currentFilter === 'all' ? menuItems : menuItems.filter(i => i.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="food-card bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-xl hover:border-slate-200 transition-all duration-300 animate-fadeIn" data-category="${item.category}">
+          <div class="relative overflow-hidden h-48">
+            <img src="${item.img}" alt="${item.name}" class="food-img w-full h-full object-cover" />
+            <div class="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-xs font-semibold text-slate-700 capitalize">${item.category}</div>
+            <div class="absolute top-3 right-3 px-2.5 py-1 bg-black/60 backdrop-blur-sm rounded-lg text-xs font-medium text-white flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 fill-yellow-400 text-yellow-400"></i> ${item.rating}
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg mb-1">${item.name}</h3>
+            <p class="text-sm text-slate-500 mb-4 line-clamp-1">${item.desc}</p>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xl font-semibold text-orange-600">$${item.price}</span>
+                <span class="text-xs text-slate-400 ml-2 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${item.time}</span>
+              </div>
+              <button onclick="addToCart('${item.name}', ${item.price})" class="w-10 h-10 bg-orange-600 hover:bg-orange-700 rounded-xl flex items-center justify-center text-white transition-colors">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Update filter buttons
+      document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === currentFilter) {
+          btn.classList.add('bg-orange-600', 'text-white');
+          btn.classList.remove('text-slate-500', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-orange-600', 'text-white');
+          btn.classList.add('text-slate-500', 'hover:bg-slate-100');
+        }
+      });
+
+      lucide.createIcons({ nodes: [grid] });
+    }
+
+    function filterMenu(category) {
+      currentFilter = category;
+      renderMenu();
+    }
+
+    // ========== CART ==========
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      updateCartBadge();
+      showToast(`${name} added to cart`, 'success');
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const badge = document.getElementById('cart-count');
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // ========== NAVBAR SCROLL ==========
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (!nav) return;
+      if (window.scrollY > 50) {
+        nav.classList.add('bg-sky-950/95', 'backdrop-blur-lg', 'shadow-lg');
+        nav.classList.remove('bg-transparent');
+      } else {
+        nav.classList.remove('bg-sky-950/95', 'backdrop-blur-lg', 'shadow-lg');
+        nav.classList.add('bg-transparent');
+      }
+    });
+
+    // ========== USER DROPDOWN ==========
+    document.addEventListener('click', (e) => {
+      const btn = document.getElementById('user-menu-btn');
+      const dropdown = document.getElementById('user-dropdown');
+      if (btn && dropdown) {
+        if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.classList.add('hidden');
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('user-menu-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          document.getElementById('user-dropdown').classList.toggle('hidden');
+        });
+      }
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+          document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+      }
+
+      // Cart button
+      const cartBtn = document.getElementById('cart-btn');
+      if (cartBtn) {
+        cartBtn.addEventListener('click', () => {
+          if (cart.length === 0) {
+            showToast('Your cart is empty. Add some delicious items!', 'info');
+            return;
+          }
+          const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+          const items = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
+          showToast(`Cart: ${items} — Total: $${total.toFixed(2)}`, 'info');
+          // Save order
+          DB.saveOrder({ items: cart, total, user: DB.getSession()?.email });
+        });
+      }
+    });
+
+    // ========== UTILITY ==========
+    function copyCode(code) {
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(`Code "${code}" copied to clipboard!`, 'success');
+      }).catch(() => {
+        showToast(`Code: ${code}`, 'info');
+      });
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="animate-spin w-5 h-5 text-white" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg><span>Sending...</span>';
+      setTimeout(() => {
+        showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+        e.target.reset();
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Send Message';
+        lucide.createIcons({ nodes: [btn] });
+      }, 1200);
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      showToast('Thanks for subscribing! Check your inbox for a welcome treat 🎁', 'success');
+      e.target.reset();
+    }
+
+    // ========== INIT ==========
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Auto-login if session exists
+      const session = DB.getSession();
+      if (session) {
+        showMainSite(session);
+      }
+    });
+  </script>
+</body>
+</html>
